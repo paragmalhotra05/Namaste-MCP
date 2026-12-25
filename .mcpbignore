@@ -1,0 +1,5 @@
+# The bundle is assembled into .mcpb-build by scripts/build-mcpb.mjs.
+.git/
+.mcpb-build/
+dist/
+node_modules/.cache/

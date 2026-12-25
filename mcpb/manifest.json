@@ -1,0 +1,97 @@
+{
+  "manifest_version": "0.3",
+  "name": "namaste-mcp",
+  "display_name": "Namaste",
+  "version": "0.1.0",
+  "description": "Give Claude controlled access to an authorized Kali Linux container running in Docker Desktop.",
+  "long_description": "Namaste connects Claude Desktop to a local Kali Linux container through Docker Desktop. It can report container status, start an existing container, execute commands inside Kali, and return the local noVNC URL so you can watch the desktop live. Commands run through Docker inside the configured container; Namaste does not execute Kali commands directly on the host.",
+  "author": {
+    "name": "Parag Malhotra"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paragmalhotra05/Namaste-MCP.git"
+  },
+  "documentation": "https://github.com/paragmalhotra05/Namaste-MCP/blob/main/README.md",
+  "support": "https://github.com/paragmalhotra05/Namaste-MCP/issues",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "NAMASTE_KALI_CONTAINER": "${user_config.container_name}",
+        "KALI_GUI_PORT": "${user_config.gui_port}",
+        "NAMASTE_MAX_OUTPUT_CHARS": "${user_config.max_output_chars}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "kali_container_status",
+      "description": "Inspect the configured Kali Docker container"
+    },
+    {
+      "name": "kali_start",
+      "description": "Start the configured Kali Docker container if it exists"
+    },
+    {
+      "name": "kali_exec",
+      "description": "Run a Bash command inside the configured Kali container"
+    },
+    {
+      "name": "kali_gui",
+      "description": "Return the local noVNC URL for the Kali desktop"
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "kali",
+    "docker",
+    "security",
+    "linux",
+    "terminal",
+    "novnc"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "user_config": {
+    "container_name": {
+      "type": "string",
+      "title": "Kali container name",
+      "description": "The Docker Desktop container Namaste may inspect and use.",
+      "default": "namaste-kali",
+      "required": true
+    },
+    "gui_port": {
+      "type": "number",
+      "title": "Kali GUI port",
+      "description": "The localhost port published by Docker for the noVNC desktop.",
+      "default": 6080,
+      "min": 1,
+      "max": 65535,
+      "required": true
+    },
+    "max_output_chars": {
+      "type": "number",
+      "title": "Maximum command output",
+      "description": "Maximum number of characters returned to Claude from one command.",
+      "default": 200000,
+      "min": 1000,
+      "max": 1000000,
+      "required": true
+    }
+  }
+}

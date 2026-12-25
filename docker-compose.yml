@@ -1,0 +1,17 @@
+services:
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        KALI_MIRROR: ${KALI_MIRROR:-http://mirrors.esto.network/kali}
+    container_name: ${NAMASTE_KALI_CONTAINER:-namaste-kali}
+    shm_size: "2gb"
+    ports:
+      - "127.0.0.1:${KALI_GUI_PORT:-6080}:6080"
+      - "127.0.0.1:${KALI_VNC_PORT:-5900}:5900"
+    volumes:
+      - ./kali-workspace:/home/kali/workspace
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true

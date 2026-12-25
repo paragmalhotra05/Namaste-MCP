@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "Namaste": {
+      "command": "node",
+      "args": ["C:/path/to/Namaste-MCP/dist/index.js"],
+      "env": {
+        "NAMASTE_KALI_CONTAINER": "namaste-kali",
+        "KALI_GUI_PORT": "6080"
+      }
+    }
+  }
+}

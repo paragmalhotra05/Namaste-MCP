@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.mcpb-build*/
+.env
+kali-workspace/*
+!kali-workspace/.gitkeep
+*.log

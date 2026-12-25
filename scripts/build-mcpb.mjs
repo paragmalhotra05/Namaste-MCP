@@ -23,7 +23,7 @@ await mkdir(join(stagingDir, "server"), { recursive: true });
 await rm(outputFile, { force: true });
 
 await copyRequired(join(projectRoot, "mcpb", "manifest.json"), join(stagingDir, "manifest.json"));
-await copyRequired(join(projectRoot, "assets", "namaste-logo.png"), join(stagingDir, "assets", "namaste-logo.png"));
+await copyRequired(join(projectRoot, "mcpb", "assets", "namaste-logo.png"), join(stagingDir, "assets", "namaste-logo.png"));
 await copyRequired(join(projectRoot, "dist", "index.js"), join(stagingDir, "server", "index.js"));
 await copyRequired(join(projectRoot, "dist", "docker.js"), join(stagingDir, "server", "docker.js"));
 await copyRequired(join(projectRoot, "node_modules"), join(stagingDir, "node_modules"));

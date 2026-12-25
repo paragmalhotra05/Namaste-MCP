@@ -60,6 +60,15 @@ Namaste is packaged as a local MCP Bundle because it must call Docker Desktop on
 
 For a directory submission, use the generated `.mcpb` as the desktop-extension artifact and provide the repository, documentation, security model, and privacy details requested by Anthropic's review process. Store acceptance and listing are separate from building the working local bundle.
 
+To publish a downloadable GitHub release, commit a version tag such as `v0.1.0`:
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+GitHub Actions will build and attach `Namaste.mcpb` to that release.
+
 ## Connect Claude Desktop
 
 Copy `claude_desktop_config.example.json` into Claude Desktop's configuration and replace the example path with the absolute path to `dist/index.js`. Then restart Claude Desktop. A typical entry is:

@@ -1,5 +1,7 @@
 # Namaste MCP
 
+![Namaste logo](assets/namaste-logo.png)
+
 Namaste is a local [Model Context Protocol](https://modelcontextprotocol.io/) server for Claude. It gives Claude tools to inspect and operate a Kali Linux container in Docker Desktop, while keeping command execution inside the container rather than on the host.
 
 The project also includes an optional XFCE desktop streamed through noVNC. When the container is running, open [http://127.0.0.1:6080/vnc.html](http://127.0.0.1:6080/vnc.html) to watch the live desktop and changes made by Claude.

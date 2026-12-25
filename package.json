@@ -1,6 +1,6 @@
 {
   "name": "namaste-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "MCP server that gives Claude controlled access to a Kali Linux Docker container.",
   "type": "module",

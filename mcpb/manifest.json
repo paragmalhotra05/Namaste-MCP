@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "namaste-mcp",
   "display_name": "Namaste",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Give Claude controlled access to an authorized Kali Linux container running in Docker Desktop.",
   "long_description": "Namaste connects Claude Desktop to a local Kali Linux container through Docker Desktop. It can report container status, start an existing container, execute commands inside Kali, and return the local noVNC URL so you can watch the desktop live. Commands run through Docker inside the configured container; Namaste does not execute Kali commands directly on the host.",
   "author": {

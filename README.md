@@ -2,6 +2,11 @@
 
 ![Namaste logo](assets/namaste-logo.png)
 
+[![Build MCPB release](https://github.com/paragmalhotra05/Namaste-MCP/actions/workflows/release.yml/badge.svg)](https://github.com/paragmalhotra05/Namaste-MCP/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/paragmalhotra05/Namaste-MCP?display_name=tag)](https://github.com/paragmalhotra05/Namaste-MCP/releases)
+
+**Give Claude a local Kali Linux workspace through Docker Desktop — with a live noVNC desktop you can watch.**
+
 Namaste is a local [Model Context Protocol](https://modelcontextprotocol.io/) server for Claude. It gives Claude tools to inspect and operate a Kali Linux container in Docker Desktop, while keeping command execution inside the container rather than on the host.
 
 The project also includes an optional XFCE desktop streamed through noVNC. When the container is running, open [http://127.0.0.1:6080/vnc.html](http://127.0.0.1:6080/vnc.html) to watch the live desktop and changes made by Claude.
@@ -58,7 +63,7 @@ After installation, Claude can use Namaste whenever Docker Desktop is running an
 
 ### Connector Directory note
 
-Namaste is packaged as a local MCP Bundle because it must call Docker Desktop on the same computer as Claude. The official MCP Bundle format is the one-click desktop-extension path. A remote Connector Directory entry is a different deployment: it requires an internet-reachable HTTPS MCP server, and a cloud-hosted connector cannot directly reach a user's `localhost` or Docker Desktop. Keep this repository private unless you intentionally want to publish its source.
+Namaste is packaged as a local MCP Bundle because it must call Docker Desktop on the same computer as Claude. The official MCP Bundle format is the one-click desktop-extension path. A remote Connector Directory entry is a different deployment: it requires an internet-reachable HTTPS MCP server, and a cloud-hosted connector cannot directly reach a user's `localhost` or Docker Desktop.
 
 For a directory submission, use the generated `.mcpb` as the desktop-extension artifact and provide the repository, documentation, security model, and privacy details requested by Anthropic's review process. Store acceptance and listing are separate from building the working local bundle.
 
